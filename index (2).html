@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luizaverso — Histórias que ficam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde-escuro: #2d4a2f;
+      --verde-medio: #3d6b40;
+      --verde-claro: #6a9e5e;
+      --creme: #f7f0e4;
+      --creme-escuro: #ede3d0;
+      --dourado: #c9a84c;
+      --dourado-claro: #e8cc7a;
+      --rosa: #d9748a;
+      --texto-escuro: #1a2e1b;
+      --texto-medio: #4a6b4c;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background-color: var(--creme); color: var(--texto-escuro); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    nav.scrolled { background: rgba(26,46,27,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(247,240,228,0.08); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; color: var(--creme); text-decoration: none; }
+    .nav-logo span { color: var(--dourado); font-style: normal; }
+    .nav-cta { background: var(--dourado); color: var(--verde-escuro); font-size: 0.82rem; font-weight: 500; padding: 9px 24px; border-radius: 100px; text-decoration: none; letter-spacing: 0.05em; transition: all 0.3s ease; }
+    .nav-cta:hover { background: var(--dourado-claro); transform: translateY(-1px); }
+
+    .hero {
+      background: var(--verde-escuro); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; padding: 80px 24px 60px; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 15% 55%, rgba(106,158,94,0.15) 0%, transparent 55%),
+                  radial-gradient(ellipse at 85% 20%, rgba(201,168,76,0.10) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-botanical { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.09; }
+    .hero-badge {
+      display: inline-block; background: rgba(201,168,76,0.18); border: 1px solid rgba(201,168,76,0.45);
+      color: var(--dourado-claro); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 6px 20px; border-radius: 100px; margin-bottom: 28px; animation: fadeUp 0.8s ease both;
+    }
+    .hero-logo {
+      font-family: 'Playfair Display', serif; font-size: clamp(3.8rem, 10vw, 7.5rem); font-style: italic;
+      color: var(--creme); line-height: 1; text-align: center; animation: fadeUp 0.9s 0.1s ease both; letter-spacing: -0.02em;
+    }
+    .hero-logo span { color: var(--dourado); font-style: normal; }
+    .hero-tagline {
+      font-family: 'Lora', serif; font-size: clamp(1rem, 2.3vw, 1.3rem); color: rgba(247,240,228,0.72);
+      text-align: center; max-width: 520px; margin: 22px auto 0; line-height: 1.75; animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-cta { margin-top: 48px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; animation: fadeUp 1s 0.35s ease both; }
+    .btn-primary {
+      display: inline-block; background: var(--dourado); color: var(--verde-escuro);
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem;
+      padding: 16px 40px; border-radius: 100px; text-decoration: none; letter-spacing: 0.05em;
+      transition: all 0.3s ease; box-shadow: 0 8px 28px rgba(201,168,76,0.28);
+    }
+    .btn-primary:hover { background: var(--dourado-claro); transform: translateY(-2px); box-shadow: 0 14px 36px rgba(201,168,76,0.4); }
+    .btn-outline {
+      display: inline-block; border: 1.5px solid rgba(247,240,228,0.32); color: var(--creme);
+      font-family: 'DM Sans', sans-serif; font-weight: 400; font-size: 0.95rem;
+      padding: 15px 32px; border-radius: 100px; text-decoration: none; letter-spacing: 0.04em; transition: all 0.3s ease;
+    }
+    .btn-outline:hover { background: rgba(247,240,228,0.08); border-color: rgba(247,240,228,0.55); }
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      color: rgba(247,240,228,0.35); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .scroll-hint::after { content: ''; width: 1px; height: 44px; background: linear-gradient(to bottom, rgba(247,240,228,0.35), transparent); animation: scrollLine 2.2s ease-in-out infinite; }
+    @keyframes scrollLine { 0%,100%{opacity:0.35;} 50%{opacity:1;} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(26px);} to{opacity:1;transform:translateY(0);} }
+
+    .section-label { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--verde-claro); margin-bottom: 12px; font-weight: 500; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--verde-escuro); line-height: 1.2; margin-bottom: 18px; }
+    .section-title em { font-style: italic; color: var(--dourado); }
+
+    .sobre { background: var(--creme); padding: 110px 24px; }
+    .sobre-inner { max-width: 940px; margin: 0 auto; display: grid; grid-template-columns: 320px 1fr; gap: 72px; align-items: center; }
+    @media (max-width:720px) { .sobre-inner { grid-template-columns: 1fr; gap: 44px; } }
+    .sobre-visual { position: relative; display: flex; justify-content: center; }
+    .sobre-frame { width: 280px; height: 340px; background: var(--verde-escuro); border-radius: 6px 80px 6px 80px; display: flex; align-items: center; justify-content: center; box-shadow: 22px 22px 0 var(--dourado); overflow: hidden; flex-shrink: 0; }
+    .sobre-frame svg { width: 180px; height: auto; }
+    .sobre-text { font-family: 'Lora', serif; font-size: 1rem; color: var(--texto-medio); line-height: 1.9; }
+    .sobre-text + .sobre-text { margin-top: 16px; }
+    .sobre-tags { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { background: var(--verde-escuro); color: var(--creme); font-size: 0.76rem; padding: 6px 16px; border-radius: 100px; letter-spacing: 0.04em; }
+
+    .livros { background: var(--verde-escuro); padding: 110px 24px; position: relative; overflow: hidden; }
+    .livros::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 0%, rgba(201,168,76,0.07) 0%, transparent 55%); pointer-events: none; }
+    .livros-header { text-align: center; max-width: 540px; margin: 0 auto 72px; }
+    .livros-header .section-label { color: var(--dourado); }
+    .livros-header .section-title { color: var(--creme); }
+    .livros-grid { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .livro-card { background: rgba(247,240,228,0.04); border: 1px solid rgba(247,240,228,0.1); border-radius: 24px; overflow: hidden; transition: all 0.35s ease; }
+    .livro-card:hover { transform: translateY(-8px); border-color: rgba(201,168,76,0.3); background: rgba(247,240,228,0.07); box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+    .livro-capa { width: 100%; aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .livro-capa-1 { background: linear-gradient(160deg, #1a3a2a 0%, #2d4a2f 60%, #3d6b40 100%); }
+    .livro-capa-2 { background: linear-gradient(160deg, #1c2635 0%, #2c3f55 60%, #3a5270 100%); }
+    .livro-capa-3 { background: linear-gradient(160deg, #2a1a35 0%, #3d2850 60%, #56357a 100%); }
+    .livro-capa svg { width: 100%; height: 100%; }
+    .livro-info { padding: 28px 28px 32px; }
+    .livro-titulo { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--creme); margin-bottom: 12px; line-height: 1.3; }
+    .livro-desc { font-family: 'Lora', serif; font-size: 0.88rem; color: rgba(247,240,228,0.6); line-height: 1.8; margin-bottom: 22px; }
+    .livro-preco { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--dourado); }
+    .livro-preco small { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: rgba(247,240,228,0.35); font-weight: 300; margin-left: 6px; }
+
+    .combo { background: var(--creme); padding: 110px 24px; }
+    .combo-inner { max-width: 780px; margin: 0 auto; background: var(--verde-escuro); border-radius: 36px; padding: 60px 56px; position: relative; overflow: hidden; box-shadow: 0 36px 90px rgba(45,74,47,0.22); }
+    @media (max-width:640px) { .combo-inner { padding: 44px 30px; border-radius: 24px; } }
+    .combo-inner::before { content: ''; position: absolute; top: -80px; right: -80px; width: 280px; height: 280px; background: radial-gradient(circle, rgba(201,168,76,0.12), transparent 70%); pointer-events: none; }
+    .combo-badge { display: inline-block; background: var(--rosa); color: #fff; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 16px; border-radius: 100px; margin-bottom: 22px; }
+    .combo-titulo { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 2.5rem); color: var(--creme); margin-bottom: 6px; line-height: 1.15; }
+    .combo-subtitulo { font-family: 'Lora', serif; font-style: italic; color: var(--dourado); font-size: 1rem; margin-bottom: 26px; }
+    .combo-texto { font-family: 'Lora', serif; color: rgba(247,240,228,0.72); font-size: 1rem; line-height: 1.85; margin-bottom: 36px; }
+    .combo-precos { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 36px; flex-wrap: wrap; }
+    .combo-de { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; color: rgba(247,240,228,0.3); text-decoration: line-through; }
+    .combo-por { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--dourado); line-height: 1; }
+    .combo-economia { background: rgba(201,168,76,0.18); border: 1px solid rgba(201,168,76,0.35); color: var(--dourado-claro); font-size: 0.78rem; padding: 5px 14px; border-radius: 100px; align-self: center; letter-spacing: 0.04em; }
+
+    .recebe { background: var(--creme-escuro); padding: 110px 24px; }
+    .recebe-inner { max-width: 920px; margin: 0 auto; }
+    .recebe-header { text-align: center; margin-bottom: 60px; }
+    .recebe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .recebe-item { background: var(--creme); border-radius: 22px; padding: 36px 24px; text-align: center; border: 1px solid rgba(45,74,47,0.07); transition: all 0.3s ease; }
+    .recebe-item:hover { transform: translateY(-5px); box-shadow: 0 14px 44px rgba(45,74,47,0.1); }
+    .recebe-icon { width: 56px; height: 56px; margin: 0 auto 18px; display: block; }
+    .recebe-nome { font-family: 'DM Sans', sans-serif; font-size: 0.93rem; font-weight: 500; color: var(--verde-escuro); line-height: 1.4; }
+
+    .para-quem { background: var(--creme); padding: 110px 24px; }
+    .para-quem-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    @media (max-width:620px) { .para-quem-inner { grid-template-columns: 1fr; gap: 36px; } }
+    .para-quem-lista { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .para-quem-lista li { display: flex; align-items: center; gap: 14px; font-family: 'Lora', serif; font-size: 0.97rem; color: var(--texto-medio); padding: 14px 18px; background: var(--creme-escuro); border-radius: 12px; border-left: 2px solid var(--dourado); }
+    .para-quem-lista li svg { flex-shrink: 0; }
+
+    .info { background: var(--creme-escuro); padding: 90px 24px; }
+    .info-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    @media (max-width:600px) { .info-inner { grid-template-columns: 1fr; } }
+    .info-card { background: var(--verde-escuro); border-radius: 26px; padding: 38px 32px; }
+    .info-card-icon { width: 40px; height: 40px; margin-bottom: 18px; display: block; }
+    .info-card-titulo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--creme); margin-bottom: 14px; }
+    .info-card-texto { font-family: 'Lora', serif; font-size: 0.9rem; color: rgba(247,240,228,0.68); line-height: 1.85; }
+    .info-card-texto strong { color: var(--dourado); font-weight: 600; }
+
+    .frase { background: var(--verde-escuro); padding: 90px 24px; text-align: center; position: relative; overflow: hidden; }
+    .frase-quote-mark { font-family: 'Playfair Display', serif; font-size: 9rem; color: rgba(201,168,76,0.14); line-height: 0; position: absolute; top: 70px; left: 50%; transform: translateX(-50%); user-select: none; }
+    .frase blockquote { max-width: 660px; margin: 0 auto; font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 3vw, 1.9rem); font-style: italic; color: var(--creme); line-height: 1.65; position: relative; }
+    .frase-source { margin-top: 24px; font-family: 'DM Sans', sans-serif; font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(201,168,76,0.55); }
+
+    .cta-final { background: var(--verde-escuro); padding: 110px 24px; text-align: center; position: relative; overflow: hidden; }
+    .cta-final::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 25% 50%, rgba(106,158,94,0.12), transparent 55%), radial-gradient(ellipse at 75% 50%, rgba(201,168,76,0.08), transparent 50%); pointer-events: none; }
+    .cta-final .section-label { color: var(--dourado); }
+    .cta-final .section-title { color: var(--creme); max-width: 520px; margin: 0 auto 16px; }
+    .cta-final-sub { font-family: 'Lora', serif; color: rgba(247,240,228,0.62); font-size: 1rem; max-width: 420px; margin: 0 auto 48px; line-height: 1.75; }
+
+    footer { background: #131f14; padding: 44px 24px; text-align: center; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-style: italic; color: var(--creme); margin-bottom: 10px; }
+    .footer-logo span { color: var(--dourado); font-style: normal; }
+    .footer-text { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: rgba(247,240,228,0.28); letter-spacing: 0.08em; }
+
+    .anim { opacity: 0; transform: translateY(32px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .anim.visible { opacity: 1; transform: translateY(0); }
+    .anim-delay-1 { transition-delay: 0.1s; }
+    .anim-delay-2 { transition-delay: 0.2s; }
+    .anim-delay-3 { transition-delay: 0.3s; }
+    .anim-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Luiza<span>verso</span></a>
+  <a href="#pedido" class="nav-cta">Fazer pedido</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <svg class="hero-botanical" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <g stroke="#c9a84c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-20,820 Q80,660 120,510 Q152,385 102,225"/>
+      <path d="M102,225 Q132,182 162,202"/><path d="M102,225 Q72,192 52,212"/>
+      <path d="M120,365 Q92,332 66,348"/><path d="M120,365 Q152,337 178,352"/>
+      <path d="M112,474 Q82,452 57,468"/><path d="M112,474 Q142,448 168,462"/>
+      <ellipse cx="162" cy="202" rx="20" ry="11" transform="rotate(-30,162,202)"/>
+      <ellipse cx="52" cy="212" rx="19" ry="10" transform="rotate(-45,52,212)"/>
+      <ellipse cx="66" cy="348" rx="18" ry="10" transform="rotate(-35,66,348)"/>
+      <ellipse cx="178" cy="352" rx="19" ry="11" transform="rotate(15,178,352)"/>
+      <ellipse cx="57" cy="468" rx="17" ry="9" transform="rotate(-20,57,468)"/>
+      <ellipse cx="168" cy="462" rx="19" ry="10" transform="rotate(25,168,462)"/>
+      <path d="M1220,860 Q1100,710 1082,558 Q1062,408 1102,258"/>
+      <path d="M1102,258 Q1072,205 1042,218"/><path d="M1102,258 Q1132,218 1157,228"/>
+      <path d="M1088,408 Q1118,378 1142,388"/><path d="M1088,408 Q1062,378 1038,390"/>
+      <path d="M1092,495 Q1057,472 1032,484"/><path d="M1092,495 Q1120,472 1147,484"/>
+      <ellipse cx="1042" cy="218" rx="20" ry="11" transform="rotate(30,1042,218)"/>
+      <ellipse cx="1157" cy="228" rx="21" ry="11" transform="rotate(45,1157,228)"/>
+      <ellipse cx="1142" cy="388" rx="19" ry="10" transform="rotate(-15,1142,388)"/>
+      <ellipse cx="1038" cy="390" rx="18" ry="9" transform="rotate(35,1038,390)"/>
+      <ellipse cx="1147" cy="484" rx="19" ry="10" transform="rotate(-25,1147,484)"/>
+      <ellipse cx="1032" cy="484" rx="17" ry="9" transform="rotate(20,1032,484)"/>
+    </g>
+    <g fill="#c9a84c" opacity="0.7">
+      <circle cx="300" cy="150" r="1.5"/><circle cx="450" cy="80" r="1"/><circle cx="600" cy="200" r="1.5"/>
+      <circle cx="750" cy="100" r="1"/><circle cx="900" cy="160" r="1.5"/>
+      <path d="M380,50 L382,56 L388,58 L382,60 L380,66 L378,60 L372,58 L378,56 Z" fill="rgba(201,168,76,0.6)" stroke="none"/>
+      <path d="M820,720 L822,726 L828,728 L822,730 L820,736 L818,730 L812,728 L818,726 Z" fill="rgba(201,168,76,0.5)" stroke="none"/>
+    </g>
+  </svg>
+  <div class="hero-badge">Histórias que ficam</div>
+  <h1 class="hero-logo">Luiza<span>verso</span></h1>
+  <p class="hero-tagline">Palavras que acolhem. Histórias sobre amar,<br>se descobrir e recomeçar.</p>
+  <div class="hero-cta">
+    <a href="#livros" class="btn-primary">Conheça os livros</a>
+    <a href="#pedido" class="btn-outline">Fazer pedido</a>
+  </div>
+  <div class="scroll-hint">Descer</div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-visual anim">
+      <div class="sobre-frame">
+        <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <g stroke="#c9a84c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="80" cy="62" rx="32" ry="36" stroke-width="1"/>
+            <path d="M48,50 Q40,30 55,18 Q70,8 80,14 Q90,8 105,18 Q120,30 112,50"/>
+            <path d="M48,50 Q35,55 38,75 Q40,88 48,92"/>
+            <path d="M112,50 Q125,55 122,75 Q120,88 112,92"/>
+            <path d="M55,18 Q52,35 48,50"/><path d="M70,10 Q68,28 62,42"/>
+            <path d="M90,10 Q92,28 98,42"/><path d="M105,18 Q108,35 112,50"/>
+            <path d="M68,72 Q72,68 80,68 Q88,68 92,72" stroke-width="0.8"/>
+            <ellipse cx="70" cy="63" rx="4" ry="2.5"/><ellipse cx="90" cy="63" rx="4" ry="2.5"/>
+            <path d="M64,57 Q70,54 76,56" stroke-width="0.7"/><path d="M84,56 Q90,54 96,57" stroke-width="0.7"/>
+            <path d="M80,65 Q78,72 75,75 Q80,77 85,75 Q82,72 80,65" stroke-width="0.7"/>
+            <path d="M48,98 Q30,110 25,130 Q22,150 28,165"/>
+            <path d="M112,98 Q130,110 135,130 Q138,150 132,165"/>
+            <path d="M48,98 Q55,115 60,135 Q62,145 60,155"/>
+            <path d="M112,98 Q105,115 100,135 Q98,145 100,155"/>
+            <path d="M65,98 Q80,108 95,98"/>
+            <path d="M20,140 Q10,125 15,110 Q22,98 30,105"/>
+            <ellipse cx="14" cy="108" rx="10" ry="6" transform="rotate(-25,14,108)"/>
+            <ellipse cx="22" cy="95" rx="8" ry="5" transform="rotate(15,22,95)"/>
+            <path d="M140,140 Q150,125 145,110 Q138,98 130,105"/>
+            <ellipse cx="146" cy="108" rx="10" ry="6" transform="rotate(25,146,108)"/>
+            <ellipse cx="138" cy="95" rx="8" ry="5" transform="rotate(-15,138,95)"/>
+            <path d="M35,60 L36,63 L39,64 L36,65 L35,68 L34,65 L31,64 L34,63 Z" stroke-width="0.5"/>
+            <path d="M125,55 L126,58 L129,59 L126,60 L125,63 L124,60 L121,59 L124,58 Z" stroke-width="0.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <p class="section-label anim">Quem sou eu</p>
+      <h2 class="section-title anim anim-delay-1">Luiza da <em>Silva</em></h2>
+      <p class="sobre-text anim anim-delay-2">Mãe, professora de inglês, escritora e apaixonada por ensinar e contar histórias. Pedagoga e Educadora Parental certificada em Disciplina Positiva, dedica-se à educação com sensibilidade e inovação, trazendo metodologias ativas e lúdicas para suas aulas.</p>
+      <p class="sobre-text anim anim-delay-2">Além da sala de aula, Luiza se expressa através da escrita, explorando temas como identidade, amor e autodescoberta. Suas histórias refletem vivências reais e ficcionais que transitam entre a delicadeza e a intensidade das emoções humanas.</p>
+      <div class="sobre-tags anim anim-delay-3">
+        <span class="tag">Escritora</span>
+        <span class="tag">Pansexual</span>
+        <span class="tag">Feminista</span>
+        <span class="tag">Pedagoga</span>
+        <span class="tag">Disciplina Positiva</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVROS -->
+<section class="livros" id="livros">
+  <div class="livros-header">
+    <p class="section-label anim">Os livros</p>
+    <h2 class="section-title anim anim-delay-1">Três histórias, <em>um universo</em></h2>
+  </div>
+  <div class="livros-grid">
+
+    <!-- LIVRO 1 -->
+    <div class="livro-card anim">
+      <div class="livro-capa livro-capa-1">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <circle cx="40" cy="60" r="1.5" fill="#c9a84c" opacity="0.6"/>
+          <circle cx="260" cy="40" r="1" fill="#c9a84c" opacity="0.5"/>
+          <circle cx="150" cy="20" r="1.2" fill="#c9a84c" opacity="0.4"/>
+          <circle cx="80" cy="350" r="1" fill="#c9a84c" opacity="0.4"/>
+          <circle cx="230" cy="370" r="1.3" fill="#c9a84c" opacity="0.5"/>
+          <g stroke="#c9a84c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M60,100 Q150,38 240,100" stroke-width="0.8" opacity="0.45"/>
+            <path d="M80,88 Q150,48 220,88" stroke-width="0.5" opacity="0.25"/>
+            <ellipse cx="100" cy="160" rx="18" ry="20"/>
+            <path d="M85,175 Q75,196 72,232 Q70,256 75,281"/>
+            <path d="M115,175 Q122,196 124,232 Q126,256 120,281"/>
+            <path d="M122,212 Q145,202 168,212"/>
+            <path d="M82,148 Q80,134 88,127 Q100,121 112,127 Q118,134 118,148"/>
+            <path d="M82,148 Q76,153 78,163"/>
+            <path d="M90,123 Q86,140 84,155"/><path d="M110,123 Q114,140 116,155"/>
+            <ellipse cx="200" cy="160" rx="18" ry="20"/>
+            <path d="M185,175 Q178,196 176,232 Q174,256 180,281"/>
+            <path d="M215,175 Q222,196 224,232 Q226,256 220,281"/>
+            <path d="M178,212 Q155,202 132,212"/>
+            <path d="M183,148 Q183,129 200,121 Q217,129 217,148"/>
+            <path d="M183,148 Q178,153 180,163"/>
+            <path d="M200,119 Q197,137 196,155"/><path d="M213,127 Q216,142 216,155"/>
+            <circle cx="148" cy="212" r="4" stroke-width="0.8"/>
+            <circle cx="152" cy="212" r="4" stroke-width="0.8"/>
+            <path d="M148,187 L149,190 L152,191 L149,192 L148,195 L147,192 L144,191 L147,190 Z" stroke-width="0.5" fill="rgba(201,168,76,0.35)"/>
+            <circle cx="95" cy="322" r="2.5" opacity="0.35"/>
+            <circle cx="150" cy="336" r="2.5" opacity="0.45"/>
+            <circle cx="205" cy="322" r="2.5" opacity="0.35"/>
+            <line x1="60" y1="358" x2="240" y2="358" stroke-width="0.5" opacity="0.25"/>
+          </g>
+          <text x="150" y="377" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#c9a84c" opacity="0.85" font-style="italic">A Um Sonho de Distância</text>
+        </svg>
+      </div>
+      <div class="livro-info">
+        <h3 class="livro-titulo">A Um Sonho de Distância</h3>
+        <p class="livro-desc">Lara tem 26 anos, finge ser outras pessoas no trabalho e esconde um segredo até de si mesma. Quando a linha entre profissional e pessoal se dissolve com sua chefe Gabrielle, ela terá que escolher entre a segurança do conhecido e a vertigem de um amor que pode mudar sua vida para sempre.</p>
+        <div class="livro-preco">R$ 89,90 <small>por unidade</small></div>
+      </div>
+    </div>
+
+    <!-- LIVRO 2 -->
+    <div class="livro-card anim anim-delay-1">
+      <div class="livro-capa livro-capa-2">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <g stroke="#8ab4d4" stroke-width="0.5" opacity="0.2">
+            <line x1="15" y1="0" x2="5" y2="70"/><line x1="55" y1="0" x2="45" y2="70"/>
+            <line x1="95" y1="0" x2="85" y2="70"/><line x1="135" y1="0" x2="125" y2="70"/>
+            <line x1="175" y1="0" x2="165" y2="70"/><line x1="215" y1="0" x2="205" y2="70"/>
+            <line x1="255" y1="0" x2="245" y2="70"/><line x1="290" y1="0" x2="280" y2="70"/>
+            <line x1="35" y1="70" x2="25" y2="140"/><line x1="75" y1="70" x2="65" y2="140"/>
+            <line x1="115" y1="70" x2="105" y2="140"/><line x1="155" y1="70" x2="145" y2="140"/>
+            <line x1="195" y1="70" x2="185" y2="140"/><line x1="235" y1="70" x2="225" y2="140"/>
+            <line x1="270" y1="70" x2="260" y2="140"/>
+          </g>
+          <g stroke="#c9a84c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="50" y="68" width="86" height="122" rx="3" stroke-width="0.8"/>
+            <line x1="93" y1="68" x2="93" y2="190" stroke-width="0.5"/>
+            <line x1="50" y1="129" x2="136" y2="129" stroke-width="0.5"/>
+            <path d="M68,90 Q80,82 92,90 Q80,100 68,90 Z" stroke-width="0.8"/>
+            <path d="M50,68 Q44,85 46,129 Q44,155 50,190" stroke-width="0.6" opacity="0.45"/>
+            <path d="M136,68 Q142,85 140,129 Q142,155 136,190" stroke-width="0.6" opacity="0.45"/>
+            <rect x="50" y="265" width="200" height="10" rx="2"/>
+            <line x1="80" y1="275" x2="80" y2="310"/><line x1="220" y1="275" x2="220" y2="310"/>
+            <rect x="100" y="242" width="100" height="26" rx="2" stroke-width="0.8"/>
+            <line x1="108" y1="249" x2="192" y2="249" stroke-width="0.5" opacity="0.5"/>
+            <line x1="108" y1="255" x2="182" y2="255" stroke-width="0.5" opacity="0.5"/>
+            <line x1="108" y1="261" x2="168" y2="261" stroke-width="0.5" opacity="0.35"/>
+            <line x1="192" y1="243" x2="215" y2="233" stroke-width="1.2"/>
+            <path d="M192,243 L195,247 L192,249 Z"/>
+            <ellipse cx="150" cy="195" rx="18" ry="20"/>
+            <path d="M132,188 Q128,170 135,158 Q150,150 165,158 Q172,170 168,188"/>
+            <path d="M132,188 Q126,194 130,208"/><path d="M168,188 Q174,194 170,208"/>
+            <path d="M133,211 Q125,228 118,242 L182,242 Q175,228 167,211"/>
+            <path d="M133,228 Q120,238 108,242"/><path d="M167,228 Q180,238 192,242"/>
+            <path d="M218,142 Q218,133 226,133 Q234,133 234,142 Q234,151 218,158 Q202,151 202,142 Q202,133 210,133 Q218,133 218,142 Z" stroke-width="0.8" opacity="0.65"/>
+            <path d="M238,120 Q238,115 243,115 Q248,115 248,120 Q248,125 238,129 Q228,125 228,120 Q228,115 233,115 Q238,115 238,120 Z" stroke-width="0.6" opacity="0.45"/>
+            <path d="M248,165 Q248,161 252,161 Q256,161 256,165 Q256,169 248,172 Q240,169 240,165 Q240,161 244,161 Q248,161 248,165 Z" stroke-width="0.6" opacity="0.4"/>
+            <line x1="60" y1="355" x2="240" y2="355" stroke-width="0.5" opacity="0.25"/>
+          </g>
+          <text x="150" y="374" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#c9a84c" opacity="0.85" font-style="italic">Te Prometo Amor</text>
+        </svg>
+      </div>
+      <div class="livro-info">
+        <h3 class="livro-titulo">Te Prometo Amor</h3>
+        <p class="livro-desc">Lena tem um dia para escrever as palavras mais importantes de sua vida. Enquanto a chuva não para de cair, ela relembra como conheceu Aurora e como duas estranhas se tornaram tudo uma para a outra. Algumas promessas são feitas para durar para sempre.</p>
+        <div class="livro-preco">R$ 77,50 <small>por unidade</small></div>
+      </div>
+    </div>
+
+    <!-- LIVRO 3 -->
+    <div class="livro-card anim anim-delay-2">
+      <div class="livro-capa livro-capa-3">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <g stroke="#c9a84c" stroke-width="0.35" opacity="0.12">
+            <line x1="150" y1="200" x2="150" y2="20"/><line x1="150" y1="200" x2="272" y2="84"/>
+            <line x1="150" y1="200" x2="292" y2="200"/><line x1="150" y1="200" x2="272" y2="316"/>
+            <line x1="150" y1="200" x2="150" y2="380"/><line x1="150" y1="200" x2="28" y2="316"/>
+            <line x1="150" y1="200" x2="8" y2="200"/><line x1="150" y1="200" x2="28" y2="84"/>
+          </g>
+          <g stroke="#c9a84c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M150,193 Q130,168 105,166 Q90,166 88,180 Q86,194 100,198 Q116,202 132,196"/>
+            <path d="M150,193 Q170,168 195,166 Q210,166 212,180 Q214,194 200,198 Q184,202 168,196"/>
+            <path d="M150,207 Q130,228 110,233 Q95,235 93,223 Q91,211 105,208 Q121,205 136,209"/>
+            <path d="M150,207 Q170,228 190,233 Q205,235 207,223 Q209,211 195,208 Q179,205 164,209"/>
+            <ellipse cx="150" cy="200" rx="4" ry="14"/>
+            <path d="M148,184 Q143,170 138,164"/><path d="M152,184 Q157,170 162,164"/>
+            <circle cx="138" cy="163" r="2.5"/><circle cx="162" cy="163" r="2.5"/>
+            <path d="M122,178 Q112,183 105,180" stroke-width="0.6" opacity="0.6"/>
+            <path d="M178,178 Q188,183 195,180" stroke-width="0.6" opacity="0.6"/>
+            <path d="M112,218 Q102,221 100,218" stroke-width="0.6" opacity="0.6"/>
+            <path d="M188,218 Q198,221 200,218" stroke-width="0.6" opacity="0.6"/>
+            <circle cx="75" cy="98" r="9"/><circle cx="75" cy="98" r="3.5" fill="rgba(201,168,76,0.15)"/>
+            <path d="M75,86 Q78,91 75,96 Q72,91 75,86"/>
+            <path d="M87,98 Q82,101 78,98 Q82,95 87,98"/>
+            <path d="M75,110 Q72,105 75,100 Q78,105 75,110"/>
+            <path d="M63,98 Q68,95 72,98 Q68,101 63,98"/>
+            <circle cx="225" cy="98" r="9"/><circle cx="225" cy="98" r="3.5" fill="rgba(201,168,76,0.15)"/>
+            <path d="M225,86 Q228,91 225,96 Q222,91 225,86"/>
+            <path d="M237,98 Q232,101 228,98 Q232,95 237,98"/>
+            <path d="M225,110 Q222,105 225,100 Q228,105 225,110"/>
+            <path d="M213,98 Q218,95 222,98 Q218,101 213,98"/>
+            <circle cx="75" cy="302" r="8"/><circle cx="75" cy="302" r="3" fill="rgba(201,168,76,0.15)"/>
+            <path d="M75,291 Q78,296 75,301 Q72,296 75,291"/>
+            <path d="M86,302 Q81,305 77,302 Q81,299 86,302"/>
+            <path d="M75,313 Q72,308 75,303 Q78,308 75,313"/>
+            <path d="M64,302 Q69,299 73,302 Q69,305 64,302"/>
+            <circle cx="225" cy="302" r="8"/><circle cx="225" cy="302" r="3" fill="rgba(201,168,76,0.15)"/>
+            <path d="M225,291 Q228,296 225,301 Q222,296 225,291"/>
+            <path d="M236,302 Q231,305 227,302 Q231,299 236,302"/>
+            <path d="M225,313 Q222,308 225,303 Q228,308 225,313"/>
+            <path d="M214,302 Q219,299 223,302 Q219,305 214,302"/>
+            <path d="M84,102 Q110,132 138,190" stroke-width="0.6" opacity="0.4"/>
+            <path d="M216,102 Q190,132 162,190" stroke-width="0.6" opacity="0.4"/>
+            <path d="M83,298 Q110,268 138,210" stroke-width="0.6" opacity="0.4"/>
+            <path d="M217,298 Q190,268 162,210" stroke-width="0.6" opacity="0.4"/>
+            <path d="M150,48 L151.5,53 L157,54.5 L151.5,56 L150,61 L148.5,56 L143,54.5 L148.5,53 Z" stroke-width="0.5" fill="rgba(201,168,76,0.45)"/>
+            <path d="M38,200 L39.2,203.8 L43,205 L39.2,206.2 L38,210 L36.8,206.2 L33,205 L36.8,203.8 Z" stroke-width="0.5" fill="rgba(201,168,76,0.35)"/>
+            <path d="M262,200 L263.2,203.8 L267,205 L263.2,206.2 L262,210 L260.8,206.2 L257,205 L260.8,203.8 Z" stroke-width="0.5" fill="rgba(201,168,76,0.35)"/>
+            <line x1="60" y1="355" x2="240" y2="355" stroke-width="0.5" opacity="0.25"/>
+          </g>
+          <text x="150" y="374" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#c9a84c" opacity="0.85" font-style="italic">Eu Estou Aqui Para Amar</text>
+        </svg>
+      </div>
+      <div class="livro-info">
+        <h3 class="livro-titulo">Eu Estou Aqui Para Amar</h3>
+        <p class="livro-desc">Coletânea de contos que acompanha a jornada de autodescoberta de uma jovem bissexual ao longo de 13 anos. Misturando realidade e fantasia, explora primeiro amor, identidade sexual e relacionamentos — do cotidiano escolar a contos de fadas com princesas e seres místicos.</p>
+        <div class="livro-preco">R$ 85,90 <small>por unidade</small></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMBO -->
+<section class="combo" id="combo">
+  <div class="combo-inner anim">
+    <span class="combo-badge">Oferta especial</span>
+    <h2 class="combo-titulo">Combo completo</h2>
+    <p class="combo-subtitulo">"Viemos a esse mundo para amar"</p>
+    <p class="combo-texto">Os três livros juntos, com mimo surpresa muito especial, embalagem preparada com carinho e frete já incluso. Histórias sobre amar, perder, se descobrir e recomeçar. Cada página carrega um pedaço de quem já fomos e de quem ainda estamos tentando ser.</p>
+    <div class="combo-precos">
+      <span class="combo-de">De R$ 253,30</span>
+      <span class="combo-por">R$ 184,90</span>
+      <span class="combo-economia">Economize R$ 68,40</span>
+    </div>
+    <a href="#pedido" class="btn-primary">Quero o combo</a>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ RECEBE -->
+<section class="recebe" id="recebe">
+  <div class="recebe-inner">
+    <div class="recebe-header">
+      <p class="section-label anim">O que vem na caixa</p>
+      <h2 class="section-title anim anim-delay-1">Tudo preparado <em>com amor</em></h2>
+    </div>
+    <div class="recebe-grid">
+      <div class="recebe-item anim">
+        <svg class="recebe-icon" viewBox="0 0 56 56" fill="none">
+          <g stroke="#2d4a2f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="10" width="22" height="36" rx="2"/>
+            <rect x="14" y="10" width="22" height="36" rx="2"/>
+            <rect x="20" y="10" width="22" height="36" rx="2"/>
+            <line x1="28" y1="18" x2="36" y2="18"/><line x1="28" y1="24" x2="36" y2="24"/><line x1="28" y1="30" x2="34" y2="30"/>
+          </g>
+        </svg>
+        <span class="recebe-nome">Livro(s) físico(s)</span>
+      </div>
+      <div class="recebe-item anim anim-delay-1">
+        <svg class="recebe-icon" viewBox="0 0 56 56" fill="none">
+          <g stroke="#2d4a2f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10,30 L10,44 Q10,46 12,46 L44,46 Q46,46 46,44 L46,30"/>
+            <path d="M6,22 L6,30 Q6,32 8,32 L48,32 Q50,32 50,30 L50,22 Q50,20 48,20 L8,20 Q6,20 6,22 Z"/>
+            <path d="M28,20 L28,46"/>
+            <path d="M20,20 Q20,12 28,10 Q36,12 36,20"/>
+          </g>
+        </svg>
+        <span class="recebe-nome">Mimo surpresa muito especial</span>
+      </div>
+      <div class="recebe-item anim anim-delay-2">
+        <svg class="recebe-icon" viewBox="0 0 56 56" fill="none">
+          <g stroke="#2d4a2f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8,18 L28,10 L48,18 L48,46 Q48,48 46,48 L10,48 Q8,48 8,46 Z"/>
+            <path d="M8,18 L28,28 L48,18"/><path d="M28,28 L28,48"/>
+          </g>
+        </svg>
+        <span class="recebe-nome">Embalagem preparada com carinho</span>
+      </div>
+      <div class="recebe-item anim anim-delay-3">
+        <svg class="recebe-icon" viewBox="0 0 56 56" fill="none">
+          <g stroke="#2d4a2f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="22" width="38" height="26" rx="3"/>
+            <path d="M42,30 L48,28 Q52,28 52,34 L52,40 Q52,46 48,46 L42,46"/>
+            <circle cx="14" cy="52" r="4"/><circle cx="34" cy="52" r="4"/>
+            <line x1="4" y1="34" x2="42" y2="34"/>
+            <path d="M12,22 L12,16 Q12,10 18,8 L30,8 Q36,10 36,16 L36,22"/>
+          </g>
+        </svg>
+        <span class="recebe-nome">Frete já incluso em todos os livros</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="para-quem">
+  <div class="para-quem-inner">
+    <div>
+      <p class="section-label anim">Para quem são</p>
+      <h2 class="section-title anim anim-delay-1">Essas histórias são <em>para você</em></h2>
+      <p class="sobre-text anim anim-delay-2" style="margin-top:16px;">Histórias que não têm medo de sentir fundo, de errar, de começar de novo. Escritas para quem sabe que o amor transforma.</p>
+    </div>
+    <ul class="para-quem-lista">
+      <li class="anim">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8,2 Q8,1 9,2 Q13,5 13,8 Q13,12 8,14 Q3,12 3,8 Q3,5 7,2 Q8,1 8,2 Z" stroke="#c9a84c" stroke-width="1" fill="none"/></svg>
+        Já amou intensamente
+      </li>
+      <li class="anim anim-delay-1">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#c9a84c" stroke-width="1"/><circle cx="8" cy="8" r="2" stroke="#c9a84c" stroke-width="0.8"/></svg>
+        Está se descobrindo
+      </li>
+      <li class="anim anim-delay-2">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8,13 Q3,10 3,6 Q3,3 6,3 Q7.5,3 8,5 Q8.5,3 10,3 Q13,3 13,6 Q13,10 8,13 Z" stroke="#c9a84c" stroke-width="1" fill="none"/></svg>
+        Sente tudo de forma profunda
+      </li>
+      <li class="anim anim-delay-3">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2,8 L7,13 L14,3" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+        Busca representatividade real
+      </li>
+      <li class="anim anim-delay-4">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8,2 L9.5,6 L14,6 L10.5,9 L11.8,14 L8,11 L4.2,14 L5.5,9 L2,6 L6.5,6 Z" stroke="#c9a84c" stroke-width="0.8" fill="none"/></svg>
+        Gosta de romances que deixam marcas
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- INFORMAÇÕES -->
+<section class="info">
+  <div class="info-inner">
+    <div class="info-card anim">
+      <svg class="info-card-icon" viewBox="0 0 40 40" fill="none">
+        <g stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round">
+          <rect x="4" y="10" width="32" height="22" rx="3"/>
+          <line x1="4" y1="18" x2="36" y2="18"/>
+          <line x1="10" y1="25" x2="18" y2="25"/>
+          <rect x="24" y="23" width="8" height="5" rx="1.5"/>
+        </g>
+      </svg>
+      <h3 class="info-card-titulo">Formas de pagamento</h3>
+      <p class="info-card-texto"><strong>Pix:</strong> pagamento à vista, rápido e sem taxas.<br><br><strong>Cartão de crédito:</strong> com possibilidade de parcelamento.</p>
+    </div>
+    <div class="info-card anim anim-delay-1">
+      <svg class="info-card-icon" viewBox="0 0 40 40" fill="none">
+        <g stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4,14 L20,8 L36,14 L36,34 Q36,36 34,36 L6,36 Q4,36 4,34 Z"/>
+          <path d="M4,14 L20,22 L36,14"/>
+          <line x1="20" y1="22" x2="20" y2="36"/>
+        </g>
+      </svg>
+      <h3 class="info-card-titulo">Envio</h3>
+      <p class="info-card-texto">Seu livro e mimo surpresa chegará no endereço informado em torno de <strong>45 dias úteis</strong> após a confirmação do pagamento.<br><br>Produção sob demanda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FRASE -->
+<section class="frase">
+  <div class="frase-quote-mark" aria-hidden="true">"</div>
+  <blockquote class="anim">Esses não são só livros. São histórias sobre amar, perder, se descobrir e recomeçar. Cada página carrega um pedaço de quem já fomos e de quem ainda estamos tentando ser.</blockquote>
+  <p class="frase-source anim anim-delay-1">— Luizaverso</p>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="pedido">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.08;" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <g stroke="#c9a84c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0,400 Q150,300 200,200 Q240,130 220,60"/>
+      <ellipse cx="220" cy="60" rx="22" ry="12" transform="rotate(-30,220,60)"/>
+      <ellipse cx="242" cy="112" rx="18" ry="10" transform="rotate(20,242,112)"/>
+      <path d="M210,132 Q240,117 257,127"/><path d="M202,192 Q232,177 250,187"/>
+      <path d="M1200,400 Q1050,300 1000,200 Q960,130 980,60"/>
+      <ellipse cx="980" cy="60" rx="22" ry="12" transform="rotate(30,980,60)"/>
+      <ellipse cx="958" cy="112" rx="18" ry="10" transform="rotate(-20,958,112)"/>
+      <path d="M990,132 Q960,117 943,127"/><path d="M998,192 Q968,177 950,187"/>
+    </g>
+  </svg>
+  <p class="section-label anim" style="position:relative;">Pronta para mergulhar?</p>
+  <h2 class="section-title anim anim-delay-1" style="position:relative;">Garanta o seu <em>agora</em></h2>
+  <p class="cta-final-sub anim anim-delay-2" style="position:relative;">Histórias que vão ficar com você muito depois da última página.</p>
+  <a href="mailto:luizaverso@email.com" class="btn-primary anim anim-delay-3" style="position:relative;">Fazer meu pedido</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Luiza<span>verso</span></div>
+  <p class="footer-text">© 2025 Luizaverso · Histórias que ficam</p>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+  document.querySelectorAll('.anim').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
